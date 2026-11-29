@@ -257,3 +257,216 @@
     background-size: contain;
     margin: 8px auto 0;
 }
+/* Ícones do carrinho e da sacola */
+.carrinho h3,
+.btn-sacola {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icone {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: white;
+}
+
+.btn-sacola {
+    justify-content: center;
+}
+
+/* Ícone do carrinho vazio */
+.icone-carrinho-vazio {
+    display: block;
+    width: 48px;
+    height: 48px;
+    color: #999999;
+    margin: 0 auto 15px;
+}
+/* Decoração do título do cardápio */
+.cardapio h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cardapio h2::before,
+.cardapio h2::after {
+    content: "";
+    width: 65px;
+    height: 12px;
+    background-image: url("../img/traco-dourado.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* Navegação entre categorias */
+.topo-produtos {
+    grid-column: 1 / -1;
+}
+
+.topo-produtos h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #850909;
+    margin: 20px 0 5px;
+}
+
+.btn-voltar {
+    background: transparent;
+    color: #850909;
+    border: 1px solid #850909;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-voltar:hover {
+    background-color: #850909;
+    color: white;
+}
+
+/* Produtos do cardápio */
+.produto {
+    font-family: Arial, sans-serif;
+}
+
+.preco-produto {
+    display: block;
+    color: #850909;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.produto button {
+    width: 100%;
+    font-size: 13px;
+    padding: 12px 5px;
+}
+
+/* Itens adicionados ao carrinho */
+.item-carrinho {
+    border-bottom: 1px solid #dddddd;
+    padding: 15px 0;
+    text-align: left;
+}
+
+.item-carrinho:last-child {
+    border-bottom: none;
+}
+
+.item-carrinho strong {
+    font-size: 14px;
+    font-weight: bold;
+    color: #482e20;
+}
+
+.item-carrinho p {
+    color: #850909;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* Controle de quantidades */
+.controle-quantidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.controle-quantidade button {
+    width: 28px;
+    height: 28px;
+    background-color: #ffca20;
+    color: #332211;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controle-quantidade button:hover {
+    background-color: #e6b400;
+}
+
+.controle-quantidade .remover-item {
+    margin-left: auto;
+    background-color: #d90404;
+    color: white;
+}
+
+/* Carrinho acompanha a rolagem */
+.carrinho {
+    position: sticky;
+    top: 20px;
+}
+
+/* Janela da sacola */
+.janela-sacola {
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    background-color: #fff3df;
+    color: #482e20;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.janela-sacola::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.janela-sacola h2 {
+    font-family: Georgia, serif;
+    color: #850909;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.resumo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.resumo-total {
+    font-weight: bold;
+    font-size: 22px;
+    color: #850909;
+    margin: 25px 0;
+}
+
+.btn-fechar-sacola {
+    width: 100%;
+    padding: 12px;
+    background-color: #d90404;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Acessibilidade dos botões */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #850909;
+    outline-offset: 3px;
+}
