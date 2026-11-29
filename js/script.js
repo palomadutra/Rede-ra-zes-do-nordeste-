@@ -316,77 +316,10 @@ function calcularTotal() {
     }, 0) / 100;
 }
 
-// Atualizar o carrinho
-function atualizarCarrinho() {
-    if (carrinho.length === 0) {
-        itensCarrinho.innerHTML = conteudoCarrinhoVazio;
-    } else {
-        itensCarrinho.innerHTML = "";
-
-        carrinho.forEach(item => {
-            const produto = produtos.find(p => p.id === item.id);
-
-            itensCarrinho.innerHTML += `
-                <div class="item-carrinho">
-                    <strong>${produto.nome}</strong>
-
-                    <p>
-                        ${formatarPreco(produto.preco * item.quantidade)}
-                    </p>
-
-                    <div class="controle-quantidade">
-                        <button type="button"
-                            aria-label="Diminuir ${produto.nome}"
-                            data-acao="diminuir"
-                            data-id="${item.id}">−</button>
-
-                        <span>${item.quantidade}</span>
-
-                        <button type="button"
-                            aria-label="Adicionar ${produto.nome}"
-                            data-acao="adicionar"
-                            data-id="${item.id}">+</button>
-
-                        <button type="button"
-                            class="remover-item"
-                            aria-label="Remover ${produto.nome}"
-                            data-acao="remover"
-                            data-id="${item.id}">×</button>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    totalCarrinho.textContent = formatarPreco(calcularTotal());
-
-    try {
-        localStorage.setItem("carrinho", JSON.stringify(carrinho));
-    } catch {
-        // O carrinho permanece funcional durante a navegação.
-    }
-}
-
-// Controles do carrinho
-itensCarrinho.addEventListener("click", evento => {
-    const botao = evento.target.closest("button[data-acao]");
-
-    if (!botao) return;
-
-    const id = Number(botao.dataset.id);
-
-    if (botao.dataset.acao === "adicionar") {
-        adicionarProduto(id);
-    }
-
-    if (botao.dataset.acao === "diminuir") {
-        diminuirProduto(id);
-    }
-
-    if (botao.dataset.acao === "remover") {
-        removerProduto(id);
-    }
-});
+// Elementos da sacola mobile
+const sacolaMobile = document.getElementById("sacola-mobile");
+const quantidadeMobile = document.getElementById("quantidade-mobile");
+const totalMobile = document.getElementById("total-mobile");
 
 // Criar a janela da sacola
 const janelaSacola = document.createElement("dialog");
@@ -396,47 +329,169 @@ janelaSacola.setAttribute("aria-labelledby", "titulo-sacola");
 
 document.body.appendChild(janelaSacola);
 
-// Visualizar a sacola
-botaoSacola.addEventListener("click", () => {
-    let resumo = "";
+// Gerar os itens do carrinho
+function gerarItensCarrinho() {
+    return carrinho.map(item => {
+        const produto = produtos.find(p => p.id === item.id);
 
-    if (carrinho.length === 0) {
-        resumo = "<p>Sua sacola está vazia.</p>";
-    } else {
-        carrinho.forEach(item => {
-            const produto = produtos.find(p => p.id === item.id);
-
-            resumo += `
-                <div class="resumo-item">
-                    <span>${item.quantidade}x ${produto.nome}</span>
-                    <strong>
+        return `
+            <div class="item-carrinho">
+                <div class="info-item">
+                    <strong>${produto.nome}</strong>
+                    <p>
                         ${formatarPreco(produto.preco * item.quantidade)}
-                    </strong>
+                    </p>
                 </div>
-            `;
-        });
+
+                <div class="controle-quantidade">
+                    <button type="button"
+                        aria-label="Diminuir ${produto.nome}"
+                        data-acao="diminuir"
+                        data-id="${item.id}">−</button>
+
+                    <span>${item.quantidade}</span>
+
+                    <button type="button"
+                        aria-label="Adicionar ${produto.nome}"
+                        data-acao="adicionar"
+                        data-id="${item.id}">+</button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+// Atualizar o carrinho
+function atualizarCarrinho() {
+    const posicao = itensCarrinho.scrollTop;
+
+    itensCarrinho.innerHTML = carrinho.length === 0
+        ? conteudoCarrinhoVazio
+        : gerarItensCarrinho();
+
+    itensCarrinho.scrollTop = posicao;
+
+    const total = formatarPreco(calcularTotal());
+
+    const quantidade = carrinho.reduce(
+        (soma, item) => soma + item.quantidade, 0
+    );
+
+    totalCarrinho.textContent = total;
+    totalMobile.textContent = total;
+
+    quantidadeMobile.textContent =
+        quantidade === 1 ? "1 item" : `${quantidade} itens`;
+
+    try {
+        localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    } catch {
+        // Mantém o carrinho funcionando durante a navegação.
     }
 
+    if (janelaSacola.open) {
+        atualizarSacola();
+    }
+}
+
+// Controles de quantidade
+function controlarQuantidade(evento) {
+    const botao = evento.target.closest("button[data-acao]");
+
+    if (!botao) return;
+
+    const id = Number(botao.dataset.id);
+    const acao = botao.dataset.acao;
+    const area = evento.currentTarget;
+
+    if (acao === "adicionar") {
+        adicionarProduto(id);
+    }
+
+    if (acao === "diminuir") {
+        diminuirProduto(id);
+    }
+
+    const novoBotao = area.querySelector(
+        `[data-id="${id}"][data-acao="${acao}"]`
+    );
+
+    if (novoBotao) {
+        novoBotao.focus({ preventScroll: true });
+    } else {
+        const proximo = area.querySelector("button[data-acao]");
+
+        if (proximo) {
+            proximo.focus({ preventScroll: true });
+        } else if (janelaSacola.open) {
+            janelaSacola.querySelector(".btn-fechar-sacola").focus();
+        } else {
+            botaoSacola.focus();
+        }
+    }
+}
+
+itensCarrinho.addEventListener("click", controlarQuantidade);
+
+// Atualizar a sacola
+function atualizarSacola() {
+    const listaAnterior = janelaSacola.querySelector(".lista-sacola");
+    const posicao = listaAnterior ? listaAnterior.scrollTop : 0;
+
     janelaSacola.innerHTML = `
-        <h2 id="titulo-sacola">Minha sacola</h2>
+        <div class="cabecalho-sacola">
+            <h2 id="titulo-sacola">Minha sacola</h2>
 
-        ${resumo}
-
-        <div class="resumo-total">
-            Total: ${formatarPreco(calcularTotal())}
+            <button type="button"
+                class="fechar-sacola"
+                aria-label="Fechar sacola">×</button>
         </div>
 
-        <button type="button" class="btn-fechar-sacola">
-            Continuar comprando
-        </button>
+        <div class="lista-sacola">
+            ${carrinho.length === 0
+                ? conteudoCarrinhoVazio
+                : gerarItensCarrinho()}
+        </div>
+
+        <div class="rodape-sacola">
+            <div class="resumo-total">
+                Total: ${formatarPreco(calcularTotal())}
+            </div>
+
+            <button type="button" class="btn-fechar-sacola">
+                Continuar comprando
+            </button>
+        </div>
     `;
 
-    janelaSacola.querySelector(".btn-fechar-sacola")
-        .addEventListener("click", () => {
-            janelaSacola.close();
-        });
+    janelaSacola.querySelector(".lista-sacola").scrollTop = posicao;
+}
 
-    janelaSacola.showModal();
+// Abrir a sacola
+function abrirSacola() {
+    atualizarSacola();
+
+    if (!janelaSacola.open) {
+        janelaSacola.showModal();
+        document.body.classList.add("sacola-aberta");
+    }
+}
+
+botaoSacola.addEventListener("click", abrirSacola);
+sacolaMobile.addEventListener("click", abrirSacola);
+
+// Interações dentro da sacola
+janelaSacola.addEventListener("click", evento => {
+    if (evento.target.closest(".fechar-sacola, .btn-fechar-sacola")) {
+        janelaSacola.close();
+        return;
+    }
+
+    controlarQuantidade(evento);
+});
+
+janelaSacola.addEventListener("close", () => {
+    document.body.classList.remove("sacola-aberta");
 });
 
 // Inicializar o cardápio
