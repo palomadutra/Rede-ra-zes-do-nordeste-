@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redes Raízes do Nordeste</title>
-
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/grid.css">
@@ -24,16 +24,48 @@
 
             <nav class="grid-12 topo">
                 <ul>
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="#cardapio">Cardápio</a></li>
-                    <li><a href="#fidelidade">Fidelidade</a></li>
-                    <li><a href="#">Meus pedidos</a></li>
-                    <li><a href="#contato">Contato</a></li>
-                    <li><a href="#">Entrar</a></li>
+                    <li><a href="#ofertas" data-painel="ofertas">Ofertas</a></li>
+                    <li><a href="#fidelidade" data-painel="fidelidade">Fidelidade</a></li>
+                    <li><a href="#pedidos" data-painel="pedidos">Meus pedidos</a></li>
+                    <li><a href="#entrar" data-painel="entrar">Entrar</a></li>
                 </ul>
             </nav>
         </div>
     </header>
+    <div class="barra-unidade">
+    <div class="container unidade-layout">
+
+        <div class="identificacao-unidade">
+
+            <svg class="icone-localizacao"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true">
+
+                <path d="M20 10c0 6-8 11-8 11S4 16 4 10
+                    a8 8 0 1 1 16 0Z"/>
+
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+
+            <div>
+                <span>Sua unidade</span>
+                <strong id="unidade-atual">
+                    Selecione uma unidade
+                </strong>
+            </div>
+
+        </div>
+
+        <button type="button" id="alterar-unidade">
+            Alterar unidade
+            <span aria-hidden="true">⌄</span>
+        </button>
+
+    </div>
+    </div>
 
     <main>
 
@@ -137,7 +169,159 @@
         </div>
     </div>
 </section>
-        </main>
+    </main>
+    <footer class="rodape" id="contato">
+
+    <div class="container rodape-layout">
+
+        <div class="rodape-coluna rodape-marca">
+
+            <img
+                src="img/Logo de Panela com Raízes do Nordeste.png"
+                alt="Raízes do Nordeste">
+
+            <p>
+                Tradição, cultura e sabor nordestino
+                em cada refeição.
+            </p>
+
+            <div class="redes-sociais">
+
+                <button type="button"
+                    data-painel="instagram"
+                    aria-label="Instagram">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true">
+
+                        <rect x="3" y="3"
+                            width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="1"/>
+
+                    </svg>
+                </button>
+
+                <button type="button"
+                    data-painel="facebook"
+                    aria-label="Facebook">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true">
+
+                        <path d="M14 21v-8h3l.5-4H14V7
+                            c0-1 .5-2 2-2h2V2h-3
+                            c-3 0-5 2-5 5v2H7v4h3v8Z"/>
+
+                    </svg>
+                </button>
+
+                <button type="button"
+                    data-painel="whatsapp"
+                    aria-label="WhatsApp">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <path d="M4 20l1-4a9 9 0 1 1 4 4Z"/>
+
+                        <path d="M9 7c-3 2 3 8 6 7
+                            l1-2-3-1-1 1-2-2 1-1Z"/>
+
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="rodape-coluna">
+
+            <h3>Nossas unidades</h3>
+
+            <p>Recife — Boa Viagem</p>
+            <p>Olinda — Bairro Novo</p>
+            <p>Jaboatão dos Guararapes — Piedade</p>
+
+            <h3>Horário de funcionamento</h3>
+
+            <p>Segunda a domingo</p>
+            <p>11h às 22h</p>
+
+        </div>
+
+        <div class="rodape-coluna">
+
+            <h3>Atendimento</h3>
+
+            <p>(00) 00000-0000</p>
+
+            <p class="email-rodape">
+                contato@raizesdonordeste.example
+            </p>
+
+            <small>Contatos demonstrativos.</small>
+
+            <button type="button" data-painel="contato">
+                Fale conosco
+            </button>
+
+            <button type="button" data-painel="duvidas">
+                Dúvidas frequentes
+            </button>
+
+        </div>
+
+        <div class="rodape-coluna">
+
+            <h3>Informações</h3>
+
+            <button type="button" data-painel="privacidade">
+                Política de privacidade
+            </button>
+
+            <button type="button" data-painel="termos">
+                Termos de uso
+            </button>
+
+            <button type="button" data-painel="preferencias">
+                Preferências de privacidade
+            </button>
+
+            <h3>Formas de pagamento</h3>
+
+            <div class="formas-pagamento">
+                <span>PIX</span>
+                <span>Cartão</span>
+                <span>Dinheiro</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="container rodape-final">
+
+        <p>
+            &copy; 2026 Redes Raízes do Nordeste.
+            Todos os direitos reservados.
+        </p>
+
+        <p>
+            Pedidos e pagamentos realizados
+            em ambiente de simulação.
+        </p>
+
+    </div>
+
+</footer>
 
     <!-- Barra da sacola para dispositivos móveis -->
     <button type="button" class="sacola-mobile" id="sacola-mobile">

@@ -279,3 +279,125 @@
         font-size: 12px;
     }
 }
+/* Unidades e rodapé - tablets */
+
+@media (max-width: 979px) {
+
+    .rodape-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .rodape {
+        padding: 30px 0 20px;
+    }
+
+    .unidade-layout {
+        gap: 10px;
+    }
+
+    #alterar-unidade {
+        min-height: 44px;
+    }
+
+    .redes-sociais button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .rodape-coluna > button {
+        min-height: 44px;
+        margin-bottom: 0;
+    }
+
+}
+
+
+/* Unidades e rodapé - celulares */
+
+@media (max-width: 600px) {
+
+    .barra-unidade {
+        padding: 10px 0;
+    }
+
+    .identificacao-unidade {
+        gap: 8px;
+    }
+
+    .icone-localizacao {
+        width: 24px;
+        height: 24px;
+    }
+
+    .identificacao-unidade strong {
+        font-size: 12px;
+    }
+
+    .identificacao-unidade span {
+        font-size: 11px;
+    }
+
+    #alterar-unidade {
+        font-size: 11px;
+        padding: 8px;
+        flex-shrink: 0;
+    }
+
+    .rodape-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .rodape-coluna {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #b85454;
+    }
+
+    .rodape-coluna:last-child {
+        border-bottom: none;
+    }
+
+    .rodape-marca {
+        text-align: center;
+    }
+
+    .rodape-marca img {
+        margin: 0 auto 15px;
+    }
+
+    .redes-sociais {
+        justify-content: center;
+    }
+
+    .rodape-final {
+        margin-top: 10px;
+    }
+
+    .janela-sistema {
+        width: 94%;
+        max-width: 380px;
+    }
+
+    .cabecalho-sistema {
+        padding: 16px;
+    }
+
+    .cabecalho-sistema h2 {
+        font-size: 21px;
+    }
+
+    .conteudo-sistema {
+        padding: 16px;
+    }
+
+    .opcao-unidade {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .dados-unidade strong {
+        font-size: 13px;
+    }
+
+}   
