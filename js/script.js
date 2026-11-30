@@ -6,7 +6,7 @@ const produtos = [
         nome: "Carne de sol com baião",
         descricao: "Carne de sol, baião de dois e macaxeira.",
         preco: 34.90,
-        imagem: "img/prato principal.png"
+        imagem: "img/Prato rústico de carne, arroz.png"
     },
     {
         id: 2,
@@ -14,7 +14,7 @@ const produtos = [
         nome: "Lombo assado",
         descricao: "Lombo suíno assado com acompanhamentos.",
         preco: 32.90,
-        imagem: "img/Lombo assado.png"
+        imagem: "img/Lombo assado2.png"
     },
     {
         id: 3,
@@ -22,7 +22,7 @@ const produtos = [
         nome: "Escondidinho de carne de sol",
         descricao: "Purê de macaxeira com carne de sol.",
         preco: 29.90,
-        imagem: "img/prato principal.png"
+        imagem: "img/Gratinado Dourado de 3.png"
     },
     {
         id: 4,
@@ -30,7 +30,7 @@ const produtos = [
         nome: "Tapioca recheada",
         descricao: "Tapioca com recheio de queijo coalho.",
         preco: 14.90,
-        imagem: "img/lanches.png"
+        imagem: "img/Tapioca Recheada.png"
     },
     {
         id: 5,
@@ -38,7 +38,7 @@ const produtos = [
         nome: "Cuscuz nordestino",
         descricao: "Cuscuz tradicional com manteiga.",
         preco: 12.90,
-        imagem: "img/lanches.png"
+        imagem: "img/Cuscuz com Manteiga.png"
     },
     {
         id: 6,
@@ -46,7 +46,7 @@ const produtos = [
         nome: "Tapioca com carne de sol",
         descricao: "Tapioca recheada com carne de sol.",
         preco: 18.90,
-        imagem: "img/lanches.png"
+        imagem: "img/Tapioca Recheada com Carne.png"
     },
     {
         id: 7,
@@ -54,7 +54,7 @@ const produtos = [
         nome: "Macaxeira frita",
         descricao: "Porção de macaxeira dourada e crocante.",
         preco: 19.90,
-        imagem: "img/porções.png"
+        imagem: "img/Mandioca Frita Dourada.png"
     },
     {
         id: 8,
@@ -62,7 +62,7 @@ const produtos = [
         nome: "Queijo coalho",
         descricao: "Queijo coalho grelhado.",
         preco: 16.90,
-        imagem: "img/porções.png"
+        imagem: "img/Espetinhos de queijo.png"
     },
     {
         id: 9,
@@ -70,7 +70,7 @@ const produtos = [
         nome: "Porção mista",
         descricao: "Macaxeira frita e queijo coalho.",
         preco: 29.90,
-        imagem: "img/porções.png"
+        imagem: "img/Travessa rústica.png"
     },
     {
         id: 10,
@@ -78,7 +78,7 @@ const produtos = [
         nome: "Suco de caju",
         descricao: "Suco natural de caju, 300 ml.",
         preco: 8.00,
-        imagem: "img/bebidas.png"
+        imagem: "img/Suco de Caju com.png"
     },
     {
         id: 11,
@@ -86,7 +86,7 @@ const produtos = [
         nome: "Suco de acerola",
         descricao: "Suco natural de acerola, 300 ml.",
         preco: 8.00,
-        imagem: "img/bebidas.png"
+        imagem: "img/suco de acerola.png"
     },
     {
         id: 12,
@@ -94,7 +94,7 @@ const produtos = [
         nome: "Suco de maracujá",
         descricao: "Suco natural de maracujá, 300 ml.",
         preco: 9.00,
-        imagem: "img/bebidas.png"
+        imagem: "img/suco de maracuja.png"
     },
     {
         id: 13,
@@ -102,7 +102,7 @@ const produtos = [
         nome: "Bolo de rolo",
         descricao: "Bolo tradicional com recheio de goiabada.",
         preco: 12.00,
-        imagem: "img/sobremesas.png"
+        imagem: "img/bolo enrolado com goiabada.png"
     },
     {
         id: 14,
@@ -110,7 +110,7 @@ const produtos = [
         nome: "Cartola",
         descricao: "Banana, queijo, açúcar e canela.",
         preco: 14.00,
-        imagem: "img/sobremesas.png"
+        imagem: "img/banana com queijo e canela.png"
     },
     {
         id: 15,
@@ -118,7 +118,7 @@ const produtos = [
         nome: "Cocada",
         descricao: "Doce tradicional de coco.",
         preco: 8.00,
-        imagem: "img/sobremesas.png"
+        imagem: "img/cocada.png"
     },
     {
         id: 16,
@@ -126,7 +126,7 @@ const produtos = [
         nome: "Combo de lombo",
         descricao: "Lombo assado, acompanhamentos e suco.",
         preco: 42.90,
-        imagem: "img/Lombo assado.png"
+        imagem: "img/carne suina com arros.png"
     },
     {
         id: 17,
@@ -134,7 +134,7 @@ const produtos = [
         nome: "Combo carne de sol",
         descricao: "Carne de sol, baião, macaxeira e suco.",
         preco: 44.90,
-        imagem: "img/prato principal.png"
+        imagem: "img/Carne de sol com baiao.png"
     },
     {
         id: 18,
@@ -142,7 +142,7 @@ const produtos = [
         nome: "Combo regional",
         descricao: "Cuscuz, queijo coalho e suco natural.",
         preco: 36.90,
-        imagem: "img/lanches.png"
+        imagem: "img/cuzcuz, tapioca, ovo.png"
     }
 ];
 
